@@ -19,201 +19,376 @@
   --font-body:'DM Sans',sans-serif;
   --radius:10px;--radius-lg:16px;
   --shadow-lg:0 8px 32px rgba(0,0,0,.14);
+  --shadow-md:0 4px 16px rgba(0,0,0,.1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font-body);background:var(--gray-100);color:var(--gray-900);min-height:100vh}
 
+/* ═══════════════════════════════════════════════════════════════
+   MODALS
+   ═══════════════════════════════════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(3px)}
+.modal-overlay.active{display:flex}
+.modal{background:var(--white);border-radius:var(--radius-lg);max-width:500px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.modal-header{padding:1.5rem;border-bottom:1px solid var(--gray-200)}
+.modal-title{font-family:var(--font-head);font-size:24px;color:var(--gray-900)}
+.modal-subtitle{font-size:13px;color:var(--gray-400);margin-top:4px}
+.modal-body{padding:1.5rem}
+.modal-footer{padding:1rem 1.5rem;border-top:1px solid var(--gray-100);display:flex;gap:10px;justify-content:flex-end}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:24px;color:var(--gray-400);cursor:pointer;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.modal-close:hover{background:var(--gray-100);color:var(--gray-900)}
+
+/* Plan Selection Modal */
+.plan-option{background:var(--white);border:2px solid var(--gray-200);border-radius:var(--radius-lg);padding:1.5rem;cursor:pointer;transition:all .2s;margin-bottom:1rem}
+.plan-option:hover{border-color:var(--red);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.plan-option.selected{border-color:var(--red);background:var(--red-light)}
+.plan-icon{font-size:32px;margin-bottom:8px}
+.plan-title{font-size:18px;font-weight:600;color:var(--gray-900);margin-bottom:4px}
+.plan-desc{font-size:13px;color:var(--gray-600);line-height:1.5}
+.plan-badge{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;background:var(--amber-light);color:var(--amber);margin-top:6px;font-weight:600}
+
+/* Cronograma Modal */
+.crono-modal-content{padding:0}
+.crono-month-title{font-size:20px;font-weight:600;color:var(--gray-900);margin-bottom:4px}
+.crono-month-period{font-size:13px;color:var(--gray-400);margin-bottom:1rem}
+.activity-list-item{background:var(--gray-50);border-left:3px solid var(--red);padding:12px;border-radius:6px;margin-bottom:8px}
+.activity-list-item .act-name{font-size:13px;font-weight:600;color:var(--gray-900);margin-bottom:4px}
+.activity-list-item .act-meta{font-size:11px;color:var(--gray-400)}
+.no-activities{text-align:center;padding:2rem;color:var(--gray-400);font-size:14px}
+
+/* Team Member Modal */
+.team-form{display:flex;flex-direction:column;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-label{font-size:11px;font-weight:600;color:var(--gray-600);text-transform:uppercase;letter-spacing:.03em}
+.form-input,.form-select,.form-textarea{width:100%;border:1.5px solid var(--gray-200);border-radius:8px;font-family:var(--font-body);font-size:13px;padding:0 12px;color:var(--gray-900);background:var(--white);height:38px;transition:all .15s}
+.form-textarea{height:80px;padding:10px 12px;resize:vertical}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(197,48,48,.1)}
+.star-rating{display:flex;gap:4px;font-size:24px}
+.star-rating .star{cursor:pointer;color:var(--gray-200);transition:color .15s}
+.star-rating .star.active,.star-rating .star:hover{color:#FFB800}
+
 /* LOGIN */
 #login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--red-dark);position:relative;overflow:hidden}
 #login-screen::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,.02) 40px,rgba(255,255,255,.02) 41px)}
-.login-card{background:var(--white);border-radius:var(--radius-lg);padding:2.5rem;width:380px;box-shadow:var(--shadow-lg);position:relative;z-index:1}
-.login-logo{font-family:var(--font-head);font-size:34px;color:var(--red);margin-bottom:2px}
-.login-org{font-size:12px;color:var(--gray-400);margin-bottom:6px}
+.login-card{background:var(--white);border-radius:var(--radius-lg);padding:2.5rem;width:420px;box-shadow:var(--shadow-lg);position:relative;z-index:1}
+.login-logo-container{display:flex;flex-direction:column;align-items:center;margin-bottom:1.5rem}
+.login-logo-img{max-width:180px;height:auto;margin-bottom:8px;display:none}
+.login-logo-img.visible{display:block}
+.login-logo-text{font-family:var(--font-head);font-size:34px;color:var(--red);margin-bottom:2px}
+.login-logo-text.hidden{display:none}
+.login-org{font-size:12px;color:var(--gray-400);margin-bottom:6px;text-align:center}
 .login-divider{height:1px;background:var(--gray-200);margin-bottom:1.75rem}
 .login-label{font-size:11px;font-weight:600;color:var(--gray-600);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;display:block}
 .login-input{width:100%;height:44px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-family:var(--font-body);font-size:14px;padding:0 14px;color:var(--gray-900);margin-bottom:16px;transition:border-color .15s;background:var(--white)}
 .login-input:focus{outline:none;border-color:var(--red)}
 .login-btn{width:100%;height:46px;background:var(--red);color:var(--white);border:none;border-radius:var(--radius);font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;letter-spacing:.02em;transition:background .15s}
 .login-btn:hover{background:var(--red-dark)}
+.login-btn:disabled{background:var(--gray-400);cursor:not-allowed}
 .login-err{font-size:12px;color:var(--red);background:var(--red-light);padding:9px 12px;border-radius:8px;margin-bottom:14px;display:none;border-left:3px solid var(--red)}
 .login-footer{font-size:11px;color:var(--gray-400);margin-top:20px;text-align:center}
+.login-spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-radius:50%;border-top-color:#fff;animation:spin 0.6s linear infinite;margin-left:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* APP */
 #app{display:none;flex-direction:column;min-height:100vh}
-.topnav{background:var(--white);border-bottom:1px solid var(--gray-200);padding:0 1.5rem;height:56px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100}
-.nav-logo{font-family:var(--font-head);font-size:22px;color:var(--red);flex:1}
-.nav-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;color:var(--white)}
+.topnav{background:var(--white);border-bottom:1px solid var(--gray-200);padding:0 1.5rem;height:64px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.nav-logo-container{display:flex;align-items:center;gap:12px;flex:1}
+.nav-logo-img{max-height:36px;width:auto;display:none}
+.nav-logo-img.visible{display:block}
+.nav-logo-text{font-family:var(--font-head);font-size:22px;color:var(--red)}
+.nav-logo-text.hidden{display:none}
+.nav-user-section{display:flex;align-items:center;gap:12px}
+.nav-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;color:var(--white)}
+.nav-info{display:flex;flex-direction:column}
 .nav-name{font-size:13px;font-weight:500;color:var(--gray-900)}
-.nav-role-pill{font-size:10px;padding:1px 7px;border-radius:20px;font-weight:500;width:fit-content;margin-top:1px}
-.logout-btn{font-size:12px;padding:5px 14px;border:1px solid var(--gray-200);border-radius:8px;background:var(--white);color:var(--gray-600);cursor:pointer;font-family:var(--font-body)}
-.logout-btn:hover{background:var(--gray-100)}
-.app-body{flex:1;padding:1.5rem;max-width:1100px;margin:0 auto;width:100%}
+.nav-role-pill{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;width:fit-content;margin-top:2px}
+.logout-btn{font-size:12px;padding:6px 16px;border:1px solid var(--gray-200);border-radius:8px;background:var(--white);color:var(--gray-600);cursor:pointer;font-family:var(--font-body);transition:all .15s;height:36px}
+.logout-btn:hover{background:var(--gray-100);border-color:var(--gray-400)}
+.app-body{flex:1;padding:2rem;max-width:1200px;margin:0 auto;width:100%}
 
 /* SCREENS */
 .screen{display:none}.screen.active{display:block}
-
-/* TYPOGRAPHY */
-.page-title{font-family:var(--font-head);font-size:28px;color:var(--gray-900);margin-bottom:4px}
-.page-sub{font-size:13px;color:var(--gray-400);margin-bottom:1.5rem}
-.sec{font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.07em;margin:18px 0 8px}
+.page-header{margin-bottom:2rem}
+.page-title{font-family:var(--font-head);font-size:32px;color:var(--gray-900);margin-bottom:6px}
+.page-sub{font-size:14px;color:var(--gray-400);margin-bottom:0}
+.page-breadcrumb{font-size:12px;color:var(--gray-400);margin-bottom:8px}
+.page-breadcrumb span{color:var(--red);font-weight:500}
+.sec{font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.07em;margin:24px 0 12px}
 .sec:first-child{margin-top:0}
+.sec-with-action{display:flex;justify-content:space-between;align-items:center}
 
-/* STATS */
-.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:1.5rem}
-.stat-card{background:var(--white);border-radius:var(--radius);padding:14px 16px;border:1px solid var(--gray-200)}
-.stat-label{font-size:11px;color:var(--gray-400);font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
-.stat-val{font-size:26px;font-weight:600;color:var(--gray-900)}
+/* STATISTICS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:2rem}
+.stat-card{background:var(--white);border-radius:var(--radius-lg);padding:18px 20px;border:1px solid var(--gray-200);transition:all .2s}
+.stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.stat-label{font-size:11px;color:var(--gray-400);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.stat-val{font-size:28px;font-weight:600;color:var(--gray-900)}
 .stat-val.red{color:var(--red)}
-
-/* EXPANDABLE CARD */
-.card{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--gray-200);margin-bottom:10px;overflow:hidden}
-.card-hdr{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
-.card-hdr:hover{background:var(--gray-50)}
-.card-dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex-shrink:0}
-.card-name{font-size:14px;font-weight:500;flex:1}
-.card-meta{font-size:12px;color:var(--gray-400)}
-.card-chev{font-size:11px;color:var(--gray-400);transition:transform .2s}
-.card-chev.open{transform:rotate(180deg)}
-.card-body{display:none;border-top:1px solid var(--gray-100);padding:16px}
-.card-body.open{display:block}
+.stat-val.green{color:var(--green)}
+.stat-val.amber{color:var(--amber)}
+.stat-desc{font-size:12px;color:var(--gray-400);margin-top:4px}
 
 /* CRONOGRAMA */
-.crono-wrap{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px;margin-bottom:4px}
-.crono{display:grid;grid-template-columns:56px repeat(9,minmax(0,1fr));gap:3px;font-size:11px}
-.crono-h{text-align:center;color:var(--gray-400);font-weight:500;padding:2px}
-.crono-c{border-radius:3px;height:20px;background:var(--gray-100)}
-.crono-c.act{background:var(--red)}
-.crono-l{color:var(--gray-400);padding:2px 4px;align-self:center;font-size:11px}
-.crono-leg{display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--gray-400)}
-.leg-sq{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:middle}
+.crono-wrap{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:16px;margin-bottom:1.5rem}
+.crono-title{font-size:13px;font-weight:600;color:var(--gray-900);margin-bottom:12px}
+.crono{display:grid;grid-template-columns:80px repeat(9,minmax(0,1fr));gap:4px;font-size:11px}
+.crono-h{text-align:center;color:var(--gray-400);font-weight:600;padding:4px;text-transform:uppercase;letter-spacing:.05em}
+.crono-c{border-radius:4px;height:24px;background:var(--gray-100);transition:all .2s;cursor:pointer;position:relative}
+.crono-c.act{background:var(--red);box-shadow:0 2px 4px rgba(197,48,48,.3)}
+.crono-c:hover{transform:scale(1.05)}
+.crono-c.act:hover::after{content:attr(data-count);position:absolute;top:-8px;right:-8px;background:var(--gray-900);color:var(--white);font-size:9px;padding:2px 5px;border-radius:10px;font-weight:600}
+.crono-l{color:var(--gray-600);padding:4px 8px;align-self:center;font-size:11px;font-weight:500}
+.crono-leg{display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--gray-400);padding-top:12px;border-top:1px solid var(--gray-100)}
+.leg-sq{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:middle}
 
-/* TERRITORIO */
-.tbox{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px}
-.t-hint{font-size:12px;color:var(--gray-400);margin-bottom:12px;line-height:1.5}
-.zona-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);margin-bottom:10px}
-.zona-card:last-child{margin-bottom:0}
-.zona-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--gray-100)}
-.zona-num{font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.05em}
-.zona-del{font-size:12px;color:var(--gray-400);cursor:pointer;border:none;background:none;padding:2px 6px;border-radius:6px}
-.zona-del:hover{color:var(--red);background:var(--red-light)}
-.zona-fields{padding:12px 14px}
-.zr{display:grid;gap:8px;margin-bottom:8px}
-.zr:last-child{margin-bottom:0}
-.zr2{grid-template-columns:1fr 1fr}
-.zr4{grid-template-columns:1fr 1fr 1fr 1fr}
-.fl{display:flex;flex-direction:column;gap:3px}
-.fl-lbl{font-size:11px;color:var(--gray-400);font-weight:500}
-.fl input,.fl select,.fl textarea{width:100%;border:1px solid var(--gray-200);border-radius:8px;font-family:var(--font-body);font-size:12px;padding:0 10px;color:var(--gray-900);background:var(--white);height:32px;transition:border-color .15s}
-.fl textarea{height:68px;padding:8px 10px;resize:vertical;line-height:1.5}
-.fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-color:var(--red)}
+/* ACTIVIDAD CARDS */
+.tbox{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:18px}
+.t-hint{font-size:13px;color:var(--gray-600);margin-bottom:16px;line-height:1.6;padding:12px;background:var(--blue-light);border-left:3px solid var(--blue);border-radius:6px}
+.actividad-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);margin-bottom:16px;transition:box-shadow .2s;overflow:hidden}
+.actividad-card:hover{box-shadow:var(--shadow-md)}
+.actividad-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--gray-100);background:linear-gradient(to right,var(--red-light),var(--white))}
+.actividad-num{font-size:12px;font-weight:600;color:var(--gray-900);display:flex;align-items:center;gap:10px}
+.actividad-num-badge{background:var(--red);color:var(--white);width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.actividad-del{font-size:12px;color:var(--gray-400);cursor:pointer;border:1px solid var(--gray-200);background:var(--white);padding:5px 14px;border-radius:6px;transition:all .15s}
+.actividad-del:hover{color:var(--red);background:var(--red-light);border-color:var(--red)}
 
-/* NOTA ZONA */
-.zona-notas{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px;border-top:1px solid var(--gray-100);background:var(--gray-50)}
-.nota-log{background:var(--white);border:1px solid #EDBB6A;border-radius:8px;padding:10px 12px}
-.nota-com{background:var(--white);border:1px solid #B5D4F4;border-radius:8px;padding:10px 12px}
-.nota-zona-title{font-size:11px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:5px}
-.nota-zona-title.log-color{color:var(--amber)}
-.nota-zona-title.com-color{color:var(--blue)}
-.nota-log .fl textarea{border-color:#EDBB6A;height:62px}
-.nota-com .fl textarea{border-color:#B5D4F4;height:62px}
+/* Secciones dentro de actividad */
+.act-section{padding:16px 18px;border-bottom:1px solid var(--gray-100)}
+.act-section:last-child{border-bottom:none}
+.act-section-title{font-size:12px;font-weight:600;color:var(--gray-900);margin-bottom:12px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.05em}
+.act-section-title .icon{font-size:16px}
 
-.t-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+/* Grid de campos */
+.field-grid{display:grid;gap:10px;margin-bottom:10px}
+.field-grid.col-2{grid-template-columns:1fr 1fr}
+.field-grid.col-3{grid-template-columns:1fr 1fr 1fr}
+.field-grid.col-4{grid-template-columns:1fr 1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:4px}
+.field-label{font-size:11px;color:var(--gray-600);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--gray-200);border-radius:8px;font-family:var(--font-body);font-size:13px;padding:0 12px;color:var(--gray-900);background:var(--white);height:36px;transition:all .15s}
+.field textarea{height:76px;padding:10px 12px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(197,48,48,.1)}
+.field input::placeholder,.field textarea::placeholder{color:var(--gray-400)}
+
+/* Indicadores en actividad */
+.indicators-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.indicator-item{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:10px}
+.indicator-label{font-size:10px;color:var(--gray-400);margin-bottom:4px;font-weight:600;text-transform:uppercase}
+.indicator-value{font-size:11px;border:1px solid var(--gray-200);border-radius:6px;padding:6px 8px;background:var(--white);width:100%}
+.indicator-value:focus{outline:none;border-color:var(--red)}
+
+/* Team members */
+.team-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.team-member{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:10px;display:flex;align-items:center;gap:10px}
+.team-avatar{width:32px;height:32px;border-radius:50%;background:var(--red-light);color:var(--red-dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+.team-info{flex:1}
+.team-name{font-size:13px;font-weight:600;color:var(--gray-900)}
+.team-role{font-size:11px;color:var(--gray-400)}
+.team-rating{display:flex;align-items:center;gap:4px;font-size:14px;color:#FFB800}
+.team-desc{font-size:11px;color:var(--gray-600);margin-top:4px;font-style:italic}
+.team-remove{background:none;border:none;color:var(--gray-400);cursor:pointer;padding:4px;border-radius:4px;transition:all .15s}
+.team-remove:hover{background:var(--red-light);color:var(--red)}
+
+/* Notas especiales */
+.notas-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nota-box{border-radius:8px;padding:12px}
+.nota-box.logistica{background:var(--amber-light);border:1px solid #EDBB6A}
+.nota-box.comunicaciones{background:var(--blue-light);border:1px solid #B5D4F4}
+.nota-title{font-size:11px;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.nota-box.logistica .nota-title{color:var(--amber)}
+.nota-box.comunicaciones .nota-title{color:var(--blue)}
+.nota-box textarea{border-color:currentColor;height:68px}
+
+/* Presupuesto y Gestiones */
+.presupuesto-input{font-size:16px;font-weight:600;border:1.5px solid var(--green);border-radius:8px;padding:10px 12px;width:100%;background:var(--white)}
+.presupuesto-input:focus{outline:none;box-shadow:0 0 0 3px rgba(45,106,79,.1)}
 
 /* BUTTONS */
-.btn{font-size:12px;padding:0 14px;border-radius:8px;cursor:pointer;font-family:var(--font-body);font-weight:500;height:34px;display:inline-flex;align-items:center;gap:6px;border:none}
+.btn{font-size:13px;padding:0 16px;border-radius:8px;cursor:pointer;font-family:var(--font-body);font-weight:500;height:38px;display:inline-flex;align-items:center;gap:8px;border:none;transition:all .15s}
 .btn-ghost{background:var(--white);border:1px solid var(--gray-200);color:var(--gray-600)}
-.btn-ghost:hover{background:var(--gray-100)}
+.btn-ghost:hover{background:var(--gray-100);border-color:var(--gray-400)}
 .btn-red{background:var(--red);color:var(--white)}
-.btn-red:hover{background:var(--red-dark)}
-.save-grp{display:flex;align-items:center;gap:10px}
-.saved-tag{font-size:11px;color:var(--green);background:var(--green-light);padding:4px 12px;border-radius:20px;display:none;font-weight:500}
+.btn-red:hover{background:var(--red-dark);box-shadow:0 4px 12px rgba(197,48,48,.3)}
+.btn-green{background:var(--green);color:var(--white)}
+.btn-green:hover{background:#245840}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.t-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.save-grp{display:flex;align-items:center;gap:12px}
+.saved-tag{font-size:11px;color:var(--green);background:var(--green-light);padding:6px 14px;border-radius:20px;display:none;font-weight:500;border:1px solid var(--green)}
+.saved-tag.show{display:inline-block;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
-/* KPI EDITABLES */
-.kpi-section-label{font-size:12px;font-weight:500;color:var(--gray-600);margin:14px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--gray-200)}
-.kpi-section-label:first-child{margin-top:0}
-.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:4px}
-.kpi{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px;transition:border-color .15s}
-.kpi:hover{border-color:var(--gray-400)}
-.kpi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:6px}
-.kpi-lbl{font-size:11px;color:var(--gray-400);flex:1;line-height:1.4}
-.kpi-lbl-ed{font-size:11px;border:1px solid var(--red);border-radius:6px;padding:3px 7px;color:var(--gray-900);flex:1;background:var(--white);font-family:var(--font-body);height:26px}
-.kpi-edit-btn{font-size:10px;padding:2px 8px;border:1px solid var(--gray-200);border-radius:20px;background:var(--white);color:var(--gray-400);cursor:pointer;white-space:nowrap;flex-shrink:0}
-.kpi-edit-btn:hover{border-color:var(--red);color:var(--red)}
-.kpi-val{font-size:19px;font-weight:600;color:var(--gray-900)}
-.kpi-val-ed{font-size:16px;font-weight:600;border:1px solid var(--red);border-radius:6px;padding:5px 9px;color:var(--gray-900);background:var(--white);font-family:var(--font-body);width:100%;height:38px;margin-top:6px}
-.kpi-orig{font-size:10px;color:var(--gray-400);margin-top:4px}
-.kpi-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-left:5px;vertical-align:middle}
-.kpi-btns{display:flex;gap:6px;margin-top:8px}
-.kpi-ok{font-size:11px;padding:4px 12px;border:none;border-radius:6px;background:var(--red);color:var(--white);cursor:pointer;font-family:var(--font-body)}
-.kpi-cancel{font-size:11px;padding:4px 10px;border:1px solid var(--gray-200);border-radius:6px;background:var(--white);color:var(--gray-400);cursor:pointer;font-family:var(--font-body)}
-
-/* RESPONSABLE */
-.resp-wrap{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px}
-.resp-row{display:flex;align-items:center;gap:10px}
-.resp-av{width:32px;height:32px;border-radius:50%;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--red-dark);flex-shrink:0}
-.resp-name{font-size:13px;font-weight:500}
-.resp-role{font-size:11px;color:var(--gray-400)}
-.badge-lider{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--red-light);color:var(--red-dark);margin-left:auto}
-.rec-txt{font-size:12px;color:var(--gray-400);margin-top:10px;line-height:1.6;padding-top:10px;border-top:1px solid var(--gray-100)}
-
-/* ADMIN GRID */
-.prog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:1.5rem}
-.prog-mini{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px}
-.prog-mini-top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
-.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+/* ADMIN DASHBOARDS */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:2rem}
+.prog-mini{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:16px;transition:all .2s;cursor:pointer}
+.prog-mini:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.prog-mini-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.status-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.prog-mini-title{font-size:14px;font-weight:600;line-height:1.3;color:var(--gray-900)}
 
 /* TABLES */
-.export-bar{display:flex;justify-content:flex-end;margin-bottom:12px;gap:8px}
-.tbl-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);margin-bottom:1.5rem}
-.log-table{width:100%;border-collapse:collapse;font-size:12px}
-.log-table th{text-align:left;padding:8px 10px;background:var(--gray-100);color:var(--gray-400);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--gray-200);white-space:nowrap}
-.log-table td{padding:9px 10px;border-bottom:1px solid var(--gray-100);vertical-align:top}
-.log-table tr:last-child td{border-bottom:none}
-.log-table tr:hover td{background:var(--gray-50)}
-.tag-debil{font-size:10px;padding:2px 7px;border-radius:20px;background:#FCEBEB;color:#A32D2D}
-.tag-media{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--amber-light);color:var(--amber)}
-.tag-fuerte{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--green-light);color:var(--green)}
-.nota-pill-log{font-size:11px;color:var(--amber);background:var(--amber-light);padding:3px 8px;border-radius:6px;display:block;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px}
-.nota-pill-com{font-size:11px;color:var(--blue);background:var(--blue-light);padding:3px 8px;border-radius:6px;display:block;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.empty-log{text-align:center;padding:2.5rem;color:var(--gray-400);font-size:13px;background:var(--gray-50);border-radius:var(--radius);border:1px dashed var(--gray-200)}
-.dir-txt{font-size:11px;color:var(--gray-600);max-width:150px;line-height:1.4}
+.tbl-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);margin-bottom:2rem}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{text-align:left;padding:10px 12px;background:var(--gray-50);color:var(--gray-600);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--gray-200);white-space:nowrap}
+.data-table td{padding:10px 12px;border-bottom:1px solid var(--gray-100);vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tbody tr{transition:background .15s}
+.data-table tbody tr:hover{background:var(--gray-50)}
+.export-bar{display:flex;justify-content:flex-end;margin-bottom:14px;gap:10px}
+.empty-state{text-align:center;padding:3rem;color:var(--gray-400);font-size:14px;background:var(--gray-50);border-radius:var(--radius-lg);border:2px dashed var(--gray-200)}
 
-/* NOTAS PANEL */
-.notas-panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
-.nota-block{border-radius:var(--radius);padding:14px}
-.nota-block.log-bg{background:var(--amber-light);border:1px solid #EDBB6A}
-.nota-block.com-bg{background:var(--blue-light);border:1px solid #85B7EB}
-.nota-block-title{font-size:12px;font-weight:600;margin-bottom:6px}
-.nota-block.log-bg .nota-block-title{color:var(--amber)}
-.nota-block.com-bg .nota-block-title{color:var(--blue)}
-.nota-block p{font-size:13px;line-height:1.6;color:var(--gray-900)}
+/* INVENTORY SECTION (Logística) */
+.inventory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:1rem}
+.inventory-item{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px}
+.inv-category{font-size:10px;color:var(--gray-400);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.inv-name{font-size:13px;font-weight:600;color:var(--gray-900);margin-bottom:6px}
+.inv-stock{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.inv-available{color:var(--green);font-weight:600}
+.inv-committed{color:var(--amber)}
+.inv-status{font-size:10px;padding:2px 6px;border-radius:20px;margin-top:6px;display:inline-block}
+.inv-status.ok{background:var(--green-light);color:var(--green)}
+.inv-status.low{background:var(--amber-light);color:var(--amber)}
+.inv-status.out{background:var(--red-light);color:var(--red)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .app-body{padding:1rem}
+  .stats-grid,.indicators-grid,.field-grid.col-2,.field-grid.col-3,.field-grid.col-4,.notas-grid{grid-template-columns:1fr}
+  .page-title{font-size:24px}
+  .modal{width:95%;max-height:95vh}
+}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
+<!-- ═══════════════════════════════════════════════════════════════
+     LOGIN SCREEN
+     ═══════════════════════════════════════════════════════════════ -->
 <div id="login-screen">
   <div class="login-card">
-    <div class="login-logo">FUNDAMÁS</div>
-    <div class="login-org">Fundación Amigos Solidarios · Buga, Valle del Cauca</div>
+    <div class="login-logo-container">
+      <img src="" alt="FUNDAMÁS Logo" class="login-logo-img" id="login-logo-img">
+      <div class="login-logo-text" id="login-logo-text">FUNDAMÁS</div>
+      <div class="login-org">Fundación Amigos Solidarios · Buga, Valle del Cauca</div>
+    </div>
     <div class="login-divider"></div>
     <div class="login-err" id="login-err">Usuario o contraseña incorrectos. Intenta de nuevo.</div>
     <label class="login-label">Usuario</label>
-    <input class="login-input" id="inp-user" type="text" autocomplete="username" placeholder="Tu usuario...">
+    <input class="login-input" id="inp-user" type="text" autocomplete="username" placeholder="Ingresa tu usuario...">
     <label class="login-label">Contraseña</label>
-    <input class="login-input" id="inp-pass" type="password" autocomplete="current-password" placeholder="Tu contraseña...">
-    <button class="login-btn" onclick="doLogin()">Ingresar al sistema</button>
+    <input class="login-input" id="inp-pass" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña...">
+    <button class="login-btn" id="login-btn" onclick="doLogin()">Ingresar al sistema</button>
     <div class="login-footer">Sistema de Gestión 2026 — Acceso restringido</div>
   </div>
 </div>
 
-<!-- APP -->
+<!-- ═══════════════════════════════════════════════════════════════
+     PLAN SELECTION MODAL (Solo para Líderes)
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="plan-modal">
+  <div class="modal">
+    <div class="modal-header" style="position:relative">
+      <div class="modal-title">Selecciona tu Plan de Acción</div>
+      <div class="modal-subtitle">Elige el plan que deseas gestionar</div>
+    </div>
+    <div class="modal-body">
+      <div class="plan-option" onclick="selectPlan('100dias')">
+        <div class="plan-icon">🚀</div>
+        <div class="plan-title">Plan de Acción 100 Días</div>
+        <div class="plan-desc">Actividades de impacto inmediato y metas de corto plazo</div>
+        <span class="plan-badge">Abril - Julio 2026</span>
+      </div>
+      <div class="plan-option" onclick="selectPlan('anual')">
+        <div class="plan-icon">📅</div>
+        <div class="plan-title">Plan de Acción Anual</div>
+        <div class="plan-desc">Planificación completa hasta diciembre 2026</div>
+        <span class="plan-badge" style="background:var(--blue-light);color:var(--blue)">Abril - Diciembre 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CRONOGRAMA MONTH MODAL
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="crono-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCronoModal()">×</button>
+    <div class="modal-header">
+      <div class="crono-month-title" id="crono-modal-title">Actividades de Abril</div>
+      <div class="crono-month-period" id="crono-modal-period">Período: Abril 2026</div>
+    </div>
+    <div class="modal-body crono-modal-content">
+      <div id="crono-modal-activities"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TEAM MEMBER MODAL
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="team-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeTeamModal()">×</button>
+    <div class="modal-header">
+      <div class="modal-title">Agregar Miembro del Equipo</div>
+      <div class="modal-subtitle">Completa los datos del miembro</div>
+    </div>
+    <div class="modal-body">
+      <div class="team-form">
+        <div class="form-group">
+          <label class="form-label">Nombre completo</label>
+          <input type="text" class="form-input" id="team-name" placeholder="Ej: María López">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rol en la actividad</label>
+          <select class="form-select" id="team-role">
+            <option value="">Selecciona un rol...</option>
+            <option value="Coordinador/a">Coordinador/a</option>
+            <option value="Líder de equipo">Líder de equipo</option>
+            <option value="Voluntario/a">Voluntario/a</option>
+            <option value="Especialista">Especialista</option>
+            <option value="Apoyo logístico">Apoyo logístico</option>
+            <option value="Comunicaciones">Comunicaciones</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Calificación (1-5 estrellas)</label>
+          <div class="star-rating" id="team-stars">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Motivo de la calificación</label>
+          <textarea class="form-textarea" id="team-comment" placeholder="Explica brevemente por qué esta calificación..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeTeamModal()">Cancelar</button>
+      <button class="btn btn-red" onclick="addTeamMember()">Agregar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     APP CONTAINER
+     ═══════════════════════════════════════════════════════════════ -->
 <div id="app">
   <nav class="topnav">
-    <div class="nav-logo">FUNDAMÁS</div>
-    <div style="display:flex;align-items:center;gap:10px">
+    <div class="nav-logo-container">
+      <img src="" alt="FUNDAMÁS" class="nav-logo-img" id="nav-logo-img">
+      <div class="nav-logo-text" id="nav-logo-text">FUNDAMÁS</div>
+    </div>
+    <div class="nav-user-section">
       <div class="nav-avatar" id="nav-av"></div>
-      <div>
+      <div class="nav-info">
         <div class="nav-name" id="nav-name"></div>
         <div class="nav-role-pill" id="nav-role"></div>
       </div>
@@ -229,8 +404,25 @@ body{font-family:var(--font-body);background:var(--gray-100);color:var(--gray-90
 </div>
 
 <script>
+/* ═══════════════════════════════════════════════════════════════
+   CONFIGURACIÓN DEL LOGO
+   ═══════════════════════════════════════════════════════════════ */
+const LOGO_URL = ''; // Cambia esto por 'logo-fundamas.png' o tu archivo de logo
+
+if (LOGO_URL) {
+  document.getElementById('login-logo-img').src = LOGO_URL;
+  document.getElementById('login-logo-img').classList.add('visible');
+  document.getElementById('login-logo-text').classList.add('hidden');
+  document.getElementById('nav-logo-img').src = LOGO_URL;
+  document.getElementById('nav-logo-img').classList.add('visible');
+  document.getElementById('nav-logo-text').classList.add('hidden');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONSTANTS
+   ═══════════════════════════════════════════════════════════════ */
 const ML=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-const MS=[3,4,5,6,7,8,9,10,11];
+const MS=[3,4,5,6,7,8,9,10,11]; // Abril-Diciembre (índices 3-11)
 const COM=[
   {val:'c1',label:'C1 — Débil (10.4%)'},{val:'c2',label:'C2 — Débil (10.9%)'},
   {val:'c3',label:'C3 — Media (11.3%)'},{val:'c4',label:'C4 — Fuerte (18.8%)'},
@@ -247,9 +439,9 @@ const ROLE_COLORS={
 };
 
 const USERS={
-  admin:{role:'admin',display:'Administrador',name:'Admin'},
-  logistica:{role:'logistica',display:'Jefe de Logística',name:'Logística'},
-  comunicaciones:{role:'comunicaciones',display:'Dir. Comunicaciones',name:'Comunicaciones'},
+  camilo:{role:'admin',display:'Camilo Campo',name:'Camilo',title:'Director de Planeación'},
+  roberto:{role:'logistica',display:'Roberto Solarte',name:'Roberto',title:'Coordinador Logística'},
+  daniela:{role:'comunicaciones',display:'Daniela Montoya',name:'Daniela',title:'Dir. Comunicaciones'},
   katherine:{role:'lider',pid:'brigadas',display:'Katherine Jiménez',name:'Katherine'},
   julian:{role:'lider',pid:'festival',display:'Julián Arce',name:'Julián'},
   luz:{role:'lider',pid:'late',display:'Luz Stella Marín',name:'Luz'},
@@ -263,118 +455,88 @@ const USERS={
 
 const PROGS=[
   {id:'brigadas',name:'Brigadas integrales de la solidaridad',resp:'Katherine Jiménez',meta:950,
-   meses:[0,0,0,1,1,1,1,1,1,1,1,1],
-   kpis:[
-     {n:'Servicios prestados',v:'950',fixed:true},
-     {n:'Barrios atendidos',v:'9',fixed:true},
-     {n:'Hito 3',v:'Meta...',fixed:false},
-     {n:'Hito 4',v:'Meta...',fixed:false}
-   ],
    rec:'Voluntarios de salud, IPS aliadas, insumos médicos'},
   {id:'festival',name:'Festival Kanino & Felino',resp:'Julián Arce',meta:1200,
-   meses:[0,0,0,1,1,1,1,1,1,1,1,1],
-   kpis:[
-     {n:'Animales atendidos',v:'1.200',fixed:true},
-     {n:'Festivales realizados',v:'9',fixed:true},
-     {n:'Hito 3',v:'Meta...',fixed:false},
-     {n:'Hito 4',v:'Meta...',fixed:false}
-   ],
    rec:'Voluntarios veterinarios, insumos, alimento donado'},
   {id:'late',name:'Late Chocolate',resp:'Luz Stella Marín',meta:550,
-   meses:[0,0,0,1,1,1,1,1,1,1,1,1],
-   kpis:[
-     {n:'Personas beneficiadas',v:'550',fixed:true},
-     {n:'Recorridos semanales',v:'36',fixed:true},
-     {n:'Hito 3',v:'Meta...',fixed:false},
-     {n:'Hito 4',v:'Meta...',fixed:false}
-   ],
    rec:'Alimentos, ropa, higiene, cocinas comunitarias'},
   {id:'comunarte',name:'Comunarte',resp:'Adrián Agudelo',meta:1000,
-   meses:[0,0,0,0,1,0,1,0,1,0,1,0],
-   kpis:[
-     {n:'Beneficiarios',v:'1.000',fixed:true},
-     {n:'Jornadas realizadas',v:'6',fixed:true},
-     {n:'Hito 3',v:'Meta...',fixed:false},
-     {n:'Hito 4',v:'Meta...',fixed:false}
-   ],
    rec:'Materiales artísticos, espacios, equipo audiovisual'},
   {id:'mercaton',name:'Mercatón Solidaria',resp:'Miyerlandy Segura',meta:240,
-   meses:[0,0,0,0,0,1,1,0,0,0,1,1],
-   kpis:[
-     {n:'Familias beneficiadas',v:'240',fixed:true},
-     {n:'Prendas entregadas',v:'300',fixed:true},
-     {n:'Hito 3',v:'Meta...',fixed:false},
-     {n:'Hito 4',v:'Meta...',fixed:false}
-   ],
    rec:'Alimentos, vestido, juguetes, transporte'},
   {id:'acciones',name:'Acciones Solidarias',resp:'Johan Lozano',meta:2000,
-   meses:[0,0,0,1,1,1,1,1,1,1,1,1],
-   kpis:[
-     {n:'Personas beneficiadas',v:'2.000',fixed:true},
-     {n:'Organizaciones aliadas',v:'5',fixed:true},
-     {n:'Hito 3',v:'Meta...',fixed:false},
-     {n:'Hito 4',v:'Meta...',fixed:false}
-   ],
    rec:'Red voluntarios, comunicaciones'},
   {id:'semillero',name:'Semillero de Liderazgo',resp:'Laionel Ramírez',meta:35,
-   meses:[0,0,0,1,1,1,1,0,1,1,1,0],
-   kpis:[
-     {n:'Jóvenes beneficiados',v:'35',fixed:true},
-     {n:'Encuentros realizados',v:'27',fixed:true},
-     {n:'Hito 3',v:'Meta...',fixed:false},
-     {n:'Hito 4',v:'Meta...',fixed:false}
-   ],
    rec:'Facilitadores, materiales, espacio de reunión'},
   {id:'padrinos',name:'Padrinos Solidarios',resp:'Claudia Martínez',meta:520,
-   meses:[0,0,0,0,0,0,0,1,1,0,1,1],
-   kpis:[
-     {n:'Niños apadrinados',v:'520',fixed:true},
-     {n:'Juguetes entregados',v:'600',fixed:true},
-     {n:'Hito 3',v:'Meta...',fixed:false},
-     {n:'Hito 4',v:'Meta...',fixed:false}
-   ],
    rec:'Padrinos voluntarios, juguetes y ropa donados'},
   {id:'escuela',name:'Escuela de Liderazgo Social',resp:'Carol Suarez',meta:500,
-   meses:[0,0,0,1,1,1,1,1,1,1,1,1],
-   kpis:[
-     {n:'Voluntarios formados',v:'500',fixed:true},
-     {n:'Temas abordados',v:'45',fixed:true},
-     {n:'Hito 3',v:'Meta...',fixed:false},
-     {n:'Hito 4',v:'Meta...',fixed:false}
-   ],
    rec:'Facilitadores, plataforma virtual, universidades aliadas'},
 ];
 
-// Estado global
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL STATE
+   ═══════════════════════════════════════════════════════════════ */
 const GS={};
+let CURRENT_PLAN='anual'; // 'anual' o '100dias'
+let CURRENT_ACTIVITY_FOR_TEAM=null;
+
+// Inicializar estado para cada programa
 PROGS.forEach(p=>{
   GS[p.id]={
     saved:false,
-    zonas:[newZona()],
-    kpis:p.kpis.map(k=>({n:k.n,origN:k.n,v:k.v,origV:k.v,ed:false,fixed:k.fixed}))
+    plan100:{actividades:[]},
+    planAnual:{actividades:[]}
   };
 });
 
-function newZona(){
-  return {com:'c1',barrio:'',direccion:'',fecha:'',hi:'',hf:'',notaLog:'',notaCom:''};
+function newActividad(){
+  return {
+    com:'c1',
+    barrio:'',
+    direccion:'',
+    fecha:'',
+    hi:'',
+    hf:'',
+    ind1Nombre:'Indicador 1',
+    ind1Valor:'',
+    ind2Nombre:'Indicador 2',
+    ind2Valor:'',
+    metaProyectada:'',
+    presupuesto:'',
+    gestiones:'',
+    equipo:[],
+    notaLog:'',
+    notaCom:''
+  };
 }
 
 let CU=null;
 
-// AUTH
+/* ═══════════════════════════════════════════════════════════════
+   AUTHENTICATION
+   ═══════════════════════════════════════════════════════════════ */
 function doLogin(){
   const u=document.getElementById('inp-user').value.trim().toLowerCase();
   const p=document.getElementById('inp-pass').value.trim().toLowerCase();
   const err=document.getElementById('login-err');
+  const btn=document.getElementById('login-btn');
+  
   if(USERS[u]&&p===u){
     err.style.display='none';
-    CU={...USERS[u],key:u};
-    startApp();
+    btn.disabled=true;
+    btn.innerHTML='Ingresando<span class="login-spinner"></span>';
+    
+    setTimeout(()=>{
+      CU={...USERS[u],key:u};
+      startApp();
+    }, 800);
   } else {
     err.style.display='block';
     document.getElementById('inp-pass').value='';
   }
 }
+
 document.getElementById('inp-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 document.getElementById('inp-user').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('inp-pass').focus()});
 
@@ -385,27 +547,60 @@ function doLogout(){
   document.getElementById('inp-user').value='';
   document.getElementById('inp-pass').value='';
   document.getElementById('login-err').style.display='none';
+  document.getElementById('login-btn').disabled=false;
+  document.getElementById('login-btn').textContent='Ingresar al sistema';
+  document.getElementById('plan-modal').classList.remove('active');
 }
 
 function startApp(){
   document.getElementById('login-screen').style.display='none';
   document.getElementById('app').style.display='flex';
+  
   const rc=ROLE_COLORS[CU.role]||ROLE_COLORS.lider;
   const av=document.getElementById('nav-av');
   av.textContent=CU.name.substring(0,2).toUpperCase();
   av.style.background=rc.bg;
+  
   document.getElementById('nav-name').textContent=CU.display;
   const rp=document.getElementById('nav-role');
   rp.style.cssText=rc.pill;
-  rp.textContent=CU.role==='admin'?'Administrador':CU.role==='logistica'?'Jefe de Logística':CU.role==='comunicaciones'?'Dir. Comunicaciones':'Líder de programa';
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  if(CU.role==='lider'){buildLider(CU.pid);document.getElementById('screen-lider').classList.add('active');}
-  else if(CU.role==='admin'){buildAdmin();document.getElementById('screen-admin').classList.add('active');}
-  else if(CU.role==='logistica'){buildLogistica();document.getElementById('screen-logistica').classList.add('active');}
-  else if(CU.role==='comunicaciones'){buildComunicaciones();document.getElementById('screen-comunicaciones').classList.add('active');}
+  
+  if(CU.role==='lider'){
+    rp.textContent='Líder de programa';
+    // Mostrar modal de selección de plan
+    document.getElementById('plan-modal').classList.add('active');
+  }else if(CU.role==='admin'){
+    rp.textContent=CU.title;
+    buildAdmin();
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('screen-admin').classList.add('active');
+  }else if(CU.role==='logistica'){
+    rp.textContent=CU.title;
+    buildLogistica();
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('screen-logistica').classList.add('active');
+  }else if(CU.role==='comunicaciones'){
+    rp.textContent=CU.title;
+    buildComunicaciones();
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('screen-comunicaciones').classList.add('active');
+  }
 }
 
-// HELPERS
+/* ═══════════════════════════════════════════════════════════════
+   PLAN SELECTION
+   ═══════════════════════════════════════════════════════════════ */
+function selectPlan(plan){
+  CURRENT_PLAN = plan;
+  document.getElementById('plan-modal').classList.remove('active');
+  buildLider(CU.pid, plan);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-lider').classList.add('active');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HELPER FUNCTIONS
+   ═══════════════════════════════════════════════════════════════ */
 function ini(n){return n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase()}
 function cOpts(s){return COM.map(c=>`<option value="${c.val}"${s===c.val?' selected':''}>${c.label}</option>`).join('')}
 function ff(f){if(!f)return '—';const[y,mo,d]=f.split('-');return`${d}/${mo}/${y}`}
@@ -418,473 +613,676 @@ function dr(hi,hf){
 }
 function tc(c){return 'tag-'+(FZ[c]||'media')}
 function tl(c){const f=FZ[c]||'media';return f==='debil'?'Débil':f==='media'?'Media':'Fuerte'}
-
-// ZONA
-function uz(pid,i,f,v){GS[pid].zonas[i][f]=v}
-function az(pid){
-  GS[pid].zonas.push(newZona());
-  document.getElementById('zr-'+pid).innerHTML=GS[pid].zonas.map((_,i)=>zHTML(pid,i)).join('');
-}
-function dz(pid,i){
-  if(GS[pid].zonas.length===1)return;
-  GS[pid].zonas.splice(i,1);
-  document.getElementById('zr-'+pid).innerHTML=GS[pid].zonas.map((_,i)=>zHTML(pid,i)).join('');
+function formatCurrency(val){
+  if(!val)return '$0';
+  return '$'+ parseFloat(val).toLocaleString('es-CO');
 }
 
-function zHTML(pid,i){
-  const z=GS[pid].zonas[i];
-  const cd=GS[pid].zonas.length>1;
-  return `<div class="zona-card">
-    <div class="zona-header">
-      <span class="zona-num">Zona ${i+1}</span>
-      ${cd?`<button class="zona-del" onclick="dz('${pid}',${i})">Eliminar zona</button>`:''}
-    </div>
-    <div class="zona-fields">
-      <div class="zr zr2">
-        <div class="fl"><span class="fl-lbl">Comuna</span>
-          <select onchange="uz('${pid}',${i},'com',this.value)">${cOpts(z.com)}</select></div>
-        <div class="fl"><span class="fl-lbl">Barrio o sector</span>
-          <input type="text" placeholder="Ej: Barrio Las Américas" value="${z.barrio}" oninput="uz('${pid}',${i},'barrio',this.value)"></div>
-      </div>
-      <div class="zr" style="grid-template-columns:1fr">
-        <div class="fl"><span class="fl-lbl">Dirección exacta de la actividad</span>
-          <input type="text" placeholder="Ej: Cra 14 # 16-67, Parque Central, Sede Guadalajara..." value="${z.direccion}" oninput="uz('${pid}',${i},'direccion',this.value)"></div>
-      </div>
-      <div class="zr zr4">
-        <div class="fl"><span class="fl-lbl">Fecha</span>
-          <input type="date" value="${z.fecha}" oninput="uz('${pid}',${i},'fecha',this.value)"></div>
-        <div class="fl"><span class="fl-lbl">Hora inicio</span>
-          <input type="time" value="${z.hi}" oninput="uz('${pid}',${i},'hi',this.value)"></div>
-        <div class="fl"><span class="fl-lbl">Hora fin</span>
-          <input type="time" value="${z.hf}" oninput="uz('${pid}',${i},'hf',this.value)"></div>
-        <div></div>
-      </div>
-    </div>
-    <div class="zona-notas">
-      <div class="nota-log">
-        <div class="nota-zona-title log-color">Nota para logística</div>
-        <div class="fl"><textarea placeholder="Transporte, carpas, sillas, refrigerios, insumos especiales..." oninput="uz('${pid}',${i},'notaLog',this.value)">${z.notaLog}</textarea></div>
-      </div>
-      <div class="nota-com">
-        <div class="nota-zona-title com-color">descripción de la actividad</div>
-        <div class="fl"><textarea placeholder="objetivos de la actividad a realizar..." oninput="uz('${pid}',${i},'notaCom',this.value)">${z.notaCom}</textarea></div>
-      </div>
-    </div>
-  </div>`;
+/* ═══════════════════════════════════════════════════════════════
+   ACTIVIDAD MANAGEMENT
+   ═══════════════════════════════════════════════════════════════ */
+function updateActividad(pid,plan,idx,field,value){
+  const key=plan==='100dias'?'plan100':'planAnual';
+  GS[pid][key].actividades[idx][field]=value;
+  // Auto-update stats
+  updateStats(pid,plan);
 }
 
-// KPI
-function ek(pid,i){GS[pid].kpis[i].ed=true;document.getElementById('kpis-'+pid).innerHTML=kHTML(pid);}
-function ck(pid,i){
-  const n=document.getElementById(`kn-${pid}-${i}`);
-  const v=document.getElementById(`kv-${pid}-${i}`);
-  if(n&&n.value.trim())GS[pid].kpis[i].n=n.value.trim();
-  if(v&&v.value.trim())GS[pid].kpis[i].v=v.value.trim();
-  GS[pid].kpis[i].ed=false;
-  document.getElementById('kpis-'+pid).innerHTML=kHTML(pid);
-}
-function xk(pid,i){GS[pid].kpis[i].ed=false;document.getElementById('kpis-'+pid).innerHTML=kHTML(pid);}
-
-function kHTML(pid){
-  const kpis=GS[pid].kpis;
-  const fixed=kpis.filter(k=>k.fixed);
-  const libre=kpis.filter(k=>!k.fixed);
-  let html='';
-  // Primeros 2 — fijos (solo editar valor)
-  html+=`<div class="kpi-section-label">Indicadores de seguimiento — define tus propias metas</div>`;
-  html+=`<div class="kpi-grid" style="margin-bottom:14px">`;
-  fixed.forEach((k,fi)=>{
-    const i=kpis.indexOf(k);
-    const ch=k.v!==k.origV;
-    if(k.ed) {
-      html+=`<div class="kpi">
-        <div class="kpi-top"><span class="kpi-lbl">${k.n}</span></div>
-        <input class="kpi-val-ed" id="kv-${pid}-${i}" value="${k.v}" placeholder="Tu meta...">
-        <div class="kpi-btns">
-          <button class="kpi-ok" onclick="ck('${pid}',${i})">Confirmar</button>
-          <button class="kpi-cancel" onclick="xk('${pid}',${i})">Cancelar</button>
-        </div>
-        ${ch?`<div class="kpi-orig">Original: ${k.origV}</div>`:''}
-      </div>`;
-    } else {
-      html+=`<div class="kpi">
-        <div class="kpi-top">
-          <span class="kpi-lbl">${k.n}${ch?'<span class="kpi-dot"></span>':''}</span>
-          <button class="kpi-edit-btn" onclick="ek('${pid}',${i})">Editar meta</button>
-        </div>
-        <div class="kpi-val">${k.v}</div>
-        ${ch?`<div class="kpi-orig">Original: ${k.origV}</div>`:''}
-      </div>`;
-    }
-  });
-  html+=`</div>`;
-  // Últimos 2 — hitos libres (editar nombre y valor)
-  html+=`<div class="kpi-section-label">Hitos del programa</div>`;
-  html+=`<div class="kpi-grid">`;
-  libre.forEach((k)=>{
-    const i=kpis.indexOf(k);
-    const ch=k.n!==k.origN||k.v!==k.origV;
-    if(k.ed){
-      html+=`<div class="kpi">
-        <div class="kpi-top">
-          <input class="kpi-lbl-ed" id="kn-${pid}-${i}" value="${k.n}" placeholder="Nombre del hito...">
-        </div>
-        <input class="kpi-val-ed" id="kv-${pid}-${i}" value="${k.v}" placeholder="Tu meta...">
-        <div class="kpi-btns">
-          <button class="kpi-ok" onclick="ck('${pid}',${i})">Confirmar</button>
-          <button class="kpi-cancel" onclick="xk('${pid}',${i})">Cancelar</button>
-        </div>
-        ${ch?`<div class="kpi-orig">Original: ${k.origN} / ${k.origV}</div>`:''}
-      </div>`;
-    } else {
-      html+=`<div class="kpi">
-        <div class="kpi-top">
-          <span class="kpi-lbl">${k.n}${ch?'<span class="kpi-dot"></span>':''}</span>
-          <button class="kpi-edit-btn" onclick="ek('${pid}',${i})">Editar</button>
-        </div>
-        <div class="kpi-val">${k.v}</div>
-        ${ch?`<div class="kpi-orig">Original: ${k.origN} / ${k.origV}</div>`:''}
-      </div>`;
-    }
-  });
-  html+=`</div>`;
-  return html;
+function addActividad(pid,plan){
+  const key=plan==='100dias'?'plan100':'planAnual';
+  GS[pid][key].actividades.push(newActividad());
+  buildLider(pid,plan);
 }
 
-// ── URL DEL APPS SCRIPT — pega aquí tu Web App URL ────────
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCrgVexakWY7cOcg3pqGLbyEyP1rmkSpr6mNIQwOC5sXLvkcbVfS5kdNJOwcwXo0oD/exec';
-
-// ── ENVÍO A GOOGLE SHEETS ──────────────────────────────────
-async function enviarASheets(pid){
-  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'PEGA_AQUI_TU_WEB_APP_URL'){
-    console.warn('Apps Script URL no configurada. Los datos se guardan solo localmente.');
-    return {ok:false, local:true};
+function deleteActividad(pid,plan,idx){
+  const key=plan==='100dias'?'plan100':'planAnual';
+  if(GS[pid][key].actividades.length===1)return;
+  if(confirm('¿Eliminar esta actividad?')){
+    GS[pid][key].actividades.splice(idx,1);
+    buildLider(pid,plan);
   }
-  const p   = PROGS.find(x=>x.id===pid);
-  const gs  = GS[pid];
-  const ke  = gs.kpis.filter(k=>k.n!==k.origN||k.v!==k.origV).length;
-  const payload = {
-    type      : 'full',
-    programa  : p.name,
-    lider     : p.resp,
-    metasEditadas: ke,
-    zonas     : gs.zonas,
-    kpis      : gs.kpis
-  };
-  try {
-    const res = await fetch(APPS_SCRIPT_URL, {
-      method : 'POST',
-      mode   : 'no-cors',
-      headers: {'Content-Type':'application/json'},
-      body   : JSON.stringify(payload)
+}
+
+function updateStats(pid,plan){
+  const key=plan==='100dias'?'plan100':'planAnual';
+  const acts=GS[pid][key].actividades;
+  
+  // Contar actividades completas
+  const completas=acts.filter(a=>a.barrio&&a.fecha).length;
+  
+  // Sumar indicadores
+  let totalInd1=0,totalInd2=0,totalMeta=0,totalPresupuesto=0;
+  acts.forEach(a=>{
+    totalInd1+=parseFloat(a.ind1Valor)||0;
+    totalInd2+=parseFloat(a.ind2Valor)||0;
+    totalMeta+=parseFloat(a.metaProyectada)||0;
+    totalPresupuesto+=parseFloat(a.presupuesto)||0;
+  });
+  
+  // Actualizar DOM
+  document.getElementById('stat-total').textContent=totalMeta.toLocaleString();
+  document.getElementById('stat-acts').textContent=completas;
+  document.getElementById('stat-presup').textContent=formatCurrency(totalPresupuesto);
+  document.getElementById('stat-equipo').textContent=acts.reduce((sum,a)=>sum+a.equipo.length,0);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TEAM MANAGEMENT
+   ═══════════════════════════════════════════════════════════════ */
+let TEAM_RATING=0;
+
+document.querySelectorAll('#team-stars .star').forEach(star=>{
+  star.addEventListener('click',function(){
+    TEAM_RATING=parseInt(this.getAttribute('data-value'));
+    document.querySelectorAll('#team-stars .star').forEach((s,i)=>{
+      s.classList.toggle('active',i<TEAM_RATING);
     });
-    return {ok:true};
-  } catch(err){
-    console.error('Error enviando a Sheets:', err);
-    return {ok:false, error:err.message};
+  });
+});
+
+function openTeamModal(pid,plan,actIdx){
+  CURRENT_ACTIVITY_FOR_TEAM={pid,plan,actIdx};
+  TEAM_RATING=0;
+  document.getElementById('team-name').value='';
+  document.getElementById('team-role').value='';
+  document.getElementById('team-comment').value='';
+  document.querySelectorAll('#team-stars .star').forEach(s=>s.classList.remove('active'));
+  document.getElementById('team-modal').classList.add('active');
+}
+
+function closeTeamModal(){
+  document.getElementById('team-modal').classList.remove('active');
+  CURRENT_ACTIVITY_FOR_TEAM=null;
+}
+
+function addTeamMember(){
+  const name=document.getElementById('team-name').value.trim();
+  const role=document.getElementById('team-role').value;
+  const comment=document.getElementById('team-comment').value.trim();
+  
+  if(!name||!role||TEAM_RATING===0){
+    alert('Completa todos los campos y selecciona una calificación');
+    return;
+  }
+  
+  const {pid,plan,actIdx}=CURRENT_ACTIVITY_FOR_TEAM;
+  const key=plan==='100dias'?'plan100':'planAnual';
+  
+  GS[pid][key].actividades[actIdx].equipo.push({
+    nombre:name,
+    rol:role,
+    rating:TEAM_RATING,
+    comentario:comment
+  });
+  
+  closeTeamModal();
+  buildLider(pid,plan);
+}
+
+function removeTeamMember(pid,plan,actIdx,memberIdx){
+  if(confirm('¿Eliminar este miembro del equipo?')){
+    const key=plan==='100dias'?'plan100':'planAnual';
+    GS[pid][key].actividades[actIdx].equipo.splice(memberIdx,1);
+    buildLider(pid,plan);
   }
 }
 
-// SAVE
-async function sv(pid){
-  GS[pid].saved = true;
-  const t = document.getElementById('stag-'+pid);
-  const btn = document.querySelector(`button[onclick="sv('${pid}')"]`);
-
-  // Estado visual: enviando
-  if(btn){ btn.textContent='Guardando...'; btn.disabled=true; }
-
-  const result = await enviarASheets(pid);
-
-  // Estado visual: resultado
-  if(btn){ btn.textContent='Guardar y reportar'; btn.disabled=false; }
-  if(t){
-    if(result.local){
-      t.textContent = 'Guardado localmente (configura Sheets para sincronizar)';
-      t.style.background = 'var(--amber-light)';
-      t.style.color = 'var(--amber)';
-    } else if(result.ok){
-      t.textContent = 'Guardado y enviado a Google Sheets ✓';
-      t.style.background = 'var(--green-light)';
-      t.style.color = 'var(--green)';
-    } else {
-      t.textContent = 'Guardado local (error de conexión con Sheets)';
-      t.style.background = 'var(--amber-light)';
-      t.style.color = 'var(--amber)';
-    }
-    t.style.display='inline-block';
-    setTimeout(()=>{t.style.display='none';},4000);
+/* ═══════════════════════════════════════════════════════════════
+   CRONOGRAMA
+   ═══════════════════════════════════════════════════════════════ */
+function openCronoModal(pid,plan,monthIdx){
+  const key=plan==='100dias'?'plan100':'planAnual';
+  const acts=GS[pid][key].actividades.filter(a=>{
+    if(!a.fecha)return false;
+    const m=new Date(a.fecha).getMonth();
+    return m===monthIdx;
+  });
+  
+  document.getElementById('crono-modal-title').textContent=`Actividades de ${ML[monthIdx]}`;
+  document.getElementById('crono-modal-period').textContent=`Período: ${ML[monthIdx]} 2026`;
+  
+  const container=document.getElementById('crono-modal-activities');
+  if(acts.length===0){
+    container.innerHTML='<div class="no-activities">No hay actividades programadas para este mes</div>';
+  }else{
+    container.innerHTML=acts.map((a,i)=>`
+      <div class="activity-list-item">
+        <div class="act-name">Actividad ${GS[pid][key].actividades.indexOf(a)+1}</div>
+        <div class="act-meta">
+          📍 ${a.barrio||'Sin barrio'} · 
+          📅 ${ff(a.fecha)} · 
+          🕐 ${fh(a.hi)} - ${fh(a.hf)}
+        </div>
+      </div>
+    `).join('');
   }
-}
-function tg(id){
-  document.getElementById('body-'+id).classList.toggle('open');
-  document.getElementById('chev-'+id).classList.toggle('open');
+  
+  document.getElementById('crono-modal').classList.add('active');
 }
 
-// BUILD LÍDER
-function buildLider(pid){
+function closeCronoModal(){
+  document.getElementById('crono-modal').classList.remove('active');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUILD LÍDER SCREEN
+   ═══════════════════════════════════════════════════════════════ */
+function buildLider(pid,plan){
   const p=PROGS.find(x=>x.id===pid);
-  const gs=GS[pid];
-  const zf=gs.zonas.filter(z=>z.barrio||z.fecha||z.direccion).length;
-  const ke=gs.kpis.filter(k=>k.n!==k.origN||k.v!==k.origV).length;
+  const key=plan==='100dias'?'plan100':'planAnual';
+  const planData=GS[pid][key];
+  
+  if(!planData.actividades.length){
+    planData.actividades.push(newActividad());
+  }
+  
+  const planTitle=plan==='100dias'?'Plan de Acción 100 Días':'Plan de Acción Anual';
+  const planPeriod=plan==='100dias'?'Abril - Julio 2026':'Abril - Diciembre 2026';
+  
+  // Calcular estadísticas
+  const completas=planData.actividades.filter(a=>a.barrio&&a.fecha).length;
+  let totalMeta=0,totalPresup=0,totalEquipo=0;
+  planData.actividades.forEach(a=>{
+    totalMeta+=parseFloat(a.metaProyectada)||0;
+    totalPresup+=parseFloat(a.presupuesto)||0;
+    totalEquipo+=a.equipo.length;
+  });
+  
+  // Calcular actividades por mes para cronograma
+  const actsPorMes={};
+  MS.forEach(m=>actsPorMes[m]=0);
+  planData.actividades.forEach(a=>{
+    if(a.fecha){
+      const m=new Date(a.fecha).getMonth();
+      if(actsPorMes[m]!==undefined)actsPorMes[m]++;
+    }
+  });
+  
   document.getElementById('screen-lider').innerHTML=`
-    <div class="page-title">${p.name}</div>
-    <div class="page-sub">Tu panel de gestión · Abril – Diciembre 2026</div>
-    <div class="stats-grid">
-      <div class="stat-card"><div class="stat-label">Meta principal</div><div class="stat-val red">${p.meta.toLocaleString()}</div></div>
-      <div class="stat-card"><div class="stat-label">Zonas registradas</div><div class="stat-val">${zf}</div></div>
-      <div class="stat-card"><div class="stat-label">Metas/hitos editados</div><div class="stat-val">${ke}</div></div>
-      <div class="stat-card"><div class="stat-label">Estado</div><div class="stat-val" style="font-size:14px;color:${gs.saved?'var(--green)':'var(--amber)'}">${gs.saved?'Guardado':'Pendiente'}</div></div>
+    <div class="page-header">
+      <div class="page-breadcrumb">Panel de gestión / <span>${p.name}</span></div>
+      <div class="page-title">${p.name}</div>
+      <div class="page-sub">${planTitle} · ${planPeriod}</div>
     </div>
 
-    <div class="sec">Cronograma abril – diciembre 2026</div>
-    <div class="crono-wrap" style="margin-bottom:18px">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Meta proyectada total</div>
+        <div class="stat-val red" id="stat-total">${totalMeta.toLocaleString()}</div>
+        <div class="stat-desc">Suma de todas las actividades</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Actividades completas</div>
+        <div class="stat-val" id="stat-acts">${completas}</div>
+        <div class="stat-desc">De ${planData.actividades.length} totales</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Presupuesto asignado</div>
+        <div class="stat-val amber" id="stat-presup">${formatCurrency(totalPresup)}</div>
+        <div class="stat-desc">Total del plan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Equipo total</div>
+        <div class="stat-val green" id="stat-equipo">${totalEquipo}</div>
+        <div class="stat-desc">Miembros asignados</div>
+      </div>
+    </div>
+
+    <div class="sec">📅 Cronograma ${planPeriod}</div>
+    <div class="crono-wrap">
+      <div class="crono-title">Distribución temporal de actividades (clic en mes para ver detalle)</div>
       <div class="crono">
-        <div class="crono-l">Actividad</div>
+        <div class="crono-l">Actividades</div>
         ${MS.map(i=>`<div class="crono-h">${ML[i]}</div>`).join('')}
         <div class="crono-l"></div>
-        ${MS.map(i=>`<div class="crono-c${p.meses[i]?' act':''}"></div>`).join('')}
+        ${MS.map(i=>`<div class="crono-c${actsPorMes[i]>0?' act':''}" 
+          data-count="${actsPorMes[i]}" 
+          onclick="openCronoModal('${pid}','${plan}',${i})"
+          title="${ML[i]}: ${actsPorMes[i]} actividad${actsPorMes[i]!==1?'es':''}"></div>`).join('')}
       </div>
       <div class="crono-leg">
-        <span><span class="leg-sq" style="background:var(--red)"></span>Mes activo</span>
-        <span><span class="leg-sq" style="background:var(--gray-100);border:1px solid var(--gray-200)"></span>Sin actividad</span>
+        <span><span class="leg-sq" style="background:var(--red)"></span>Con actividades (clic para ver)</span>
+        <span><span class="leg-sq" style="background:var(--gray-100);border:1px solid var(--gray-200)"></span>Sin actividades</span>
       </div>
     </div>
 
-    <div class="sec">Zonas de intervención</div>
-    <div class="tbox" style="margin-bottom:18px">
-      <div class="t-hint">Por cada zona registra: la comuna, el barrio, la dirección exacta, fecha y horario. Agrega también las notas para logística y para comunicaciones.</div>
-      <div id="zr-${pid}">${gs.zonas.map((_,i)=>zHTML(pid,i)).join('')}</div>
+    <div class="sec">🎯 Tarjetas de Actividad</div>
+    <div class="tbox">
+      <div class="t-hint">
+        <strong>Instrucciones:</strong> Completa cada actividad con todos sus datos. 
+        Los indicadores alimentan las metas superiores. El equipo y presupuesto se suman automáticamente.
+      </div>
+      <div id="actividades-container">
+        ${planData.actividades.map((a,i)=>actividadHTML(pid,plan,a,i)).join('')}
+      </div>
       <div class="t-actions">
-        <button class="btn btn-ghost" onclick="az('${pid}')">+ Agregar zona</button>
+        <button class="btn btn-ghost" onclick="addActividad('${pid}','${plan}')">+ Agregar actividad</button>
+        <button class="btn btn-ghost" onclick="selectPlan('${plan==='100dias'?'anual':'100dias'}')">
+          🔄 Cambiar a ${plan==='100dias'?'Plan Anual':'Plan 100 Días'}
+        </button>
       </div>
     </div>
 
-    <div id="kpis-${pid}">${kHTML(pid)}</div>
-
-    <div class="sec" style="margin-top:18px">Responsable del programa</div>
-    <div class="resp-wrap" style="margin-bottom:24px">
-      <div class="resp-row">
-        <div class="resp-av">${ini(p.resp)}</div>
-        <div><div class="resp-name">${p.resp}</div><div class="resp-role">Director/a del programa</div></div>
-        <span class="badge-lider">Líder</span>
+    <div class="sec" style="margin-top:2rem">👤 Responsable del programa</div>
+    <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:18px;margin-bottom:2rem">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:42px;height:42px;border-radius:50%;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--red-dark)">${ini(p.resp)}</div>
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:600;color:var(--gray-900)">${p.resp}</div>
+          <div style="font-size:12px;color:var(--gray-400)">Director/a del programa</div>
+        </div>
+        <span style="font-size:10px;padding:4px 10px;border-radius:20px;background:var(--red-light);color:var(--red-dark);font-weight:600">LÍDER</span>
       </div>
-      <div class="rec-txt">${p.rec}</div>
+      <div style="font-size:13px;color:var(--gray-600);margin-top:12px;line-height:1.7;padding-top:12px;border-top:1px solid var(--gray-100)">
+        <strong>Recursos necesarios:</strong> ${p.rec}
+      </div>
     </div>
 
-    <div style="display:flex;justify-content:flex-end;gap:10px;padding-bottom:2rem">
-      <span class="saved-tag" id="stag-${pid}">Guardado correctamente</span>
-      <button class="btn btn-red" onclick="sv('${pid}')">Guardar y reportar</button>
-    </div>`;
+    <div style="display:flex;justify-content:flex-end;gap:12px;padding:2rem 0">
+      <span class="saved-tag" id="saved-tag">✓ Guardado correctamente</span>
+      <button class="btn btn-red" onclick="savePlan('${pid}','${plan}')">💾 Guardar plan</button>
+    </div>
+  `;
+  
+  updateStats(pid,plan);
 }
 
-// BUILD ADMIN
-function buildAdmin(){
-  const total=PROGS.reduce((a,p)=>a+(GS[p.id].saved?1:0),0);
-  const zonas=PROGS.reduce((a,p)=>a+GS[p.id].zonas.filter(z=>z.barrio||z.fecha||z.direccion).length,0);
-  const metas=PROGS.reduce((a,p)=>a+GS[p.id].kpis.filter(k=>k.n!==k.origN||k.v!==k.origV).length,0);
-  document.getElementById('screen-admin').innerHTML=`
-    <div class="page-title">Panel administrativo</div>
-    <div class="page-sub">Visión general · Dir. Planeación: Camilo Campo</div>
-    <div class="stats-grid">
-      <div class="stat-card"><div class="stat-label">Programas totales</div><div class="stat-val">9</div></div>
-      <div class="stat-card"><div class="stat-label">Reportes guardados</div><div class="stat-val red">${total}</div></div>
-      <div class="stat-card"><div class="stat-label">Zonas registradas</div><div class="stat-val">${zonas}</div></div>
-      <div class="stat-card"><div class="stat-label">Metas/hitos editados</div><div class="stat-val">${metas}</div></div>
+function actividadHTML(pid,plan,a,idx){
+  const canDelete=GS[pid][plan==='100dias'?'plan100':'planAnual'].actividades.length>1;
+  return `
+    <div class="actividad-card">
+      <!-- HEADER -->
+      <div class="actividad-header">
+        <div class="actividad-num">
+          <span class="actividad-num-badge">${idx+1}</span>
+          Actividad ${idx+1}
+        </div>
+        ${canDelete?`<button class="actividad-del" onclick="deleteActividad('${pid}','${plan}',${idx})">✕ Eliminar</button>`:''}
+      </div>
+
+      <!-- DATOS BÁSICOS -->
+      <div class="act-section">
+        <div class="act-section-title"><span class="icon">📍</span>Datos básicos de la actividad</div>
+        <div class="field-grid col-2">
+          <div class="field">
+            <label class="field-label">Comuna</label>
+            <select onchange="updateActividad('${pid}','${plan}',${idx},'com',this.value)">${cOpts(a.com)}</select>
+          </div>
+          <div class="field">
+            <label class="field-label">Barrio o sector</label>
+            <input type="text" placeholder="Ej: Barrio Las Américas" value="${a.barrio}" 
+              oninput="updateActividad('${pid}','${plan}',${idx},'barrio',this.value)">
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label">Dirección exacta</label>
+            <input type="text" placeholder="Ej: Cra 14 # 16-67" value="${a.direccion}" 
+              oninput="updateActividad('${pid}','${plan}',${idx},'direccion',this.value)">
+          </div>
+        </div>
+        <div class="field-grid col-3">
+          <div class="field">
+            <label class="field-label">Fecha</label>
+            <input type="date" value="${a.fecha}" 
+              oninput="updateActividad('${pid}','${plan}',${idx},'fecha',this.value);updateStats('${pid}','${plan}')">
+          </div>
+          <div class="field">
+            <label class="field-label">Hora inicio</label>
+            <input type="time" value="${a.hi}" 
+              oninput="updateActividad('${pid}','${plan}',${idx},'hi',this.value)">
+          </div>
+          <div class="field">
+            <label class="field-label">Hora fin</label>
+            <input type="time" value="${a.hf}" 
+              oninput="updateActividad('${pid}','${plan}',${idx},'hf',this.value)">
+          </div>
+        </div>
+      </div>
+
+      <!-- INDICADORES -->
+      <div class="act-section">
+        <div class="act-section-title"><span class="icon">📊</span>Indicadores de esta actividad</div>
+        <div class="indicators-grid">
+          <div class="indicator-item">
+            <div class="indicator-label">${a.ind1Nombre}</div>
+            <input type="text" class="indicator-value" placeholder="Valor..." value="${a.ind1Valor}"
+              oninput="updateActividad('${pid}','${plan}',${idx},'ind1Valor',this.value);updateStats('${pid}','${plan}')">
+          </div>
+          <div class="indicator-item">
+            <div class="indicator-label">${a.ind2Nombre}</div>
+            <input type="text" class="indicator-value" placeholder="Valor..." value="${a.ind2Valor}"
+              oninput="updateActividad('${pid}','${plan}',${idx},'ind2Valor',this.value);updateStats('${pid}','${plan}')">
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <div class="field">
+            <label class="field-label">Meta proyectada de esta actividad</label>
+            <input type="number" placeholder="Ej: 100" value="${a.metaProyectada}"
+              oninput="updateActividad('${pid}','${plan}',${idx},'metaProyectada',this.value);updateStats('${pid}','${plan}')">
+          </div>
+        </div>
+      </div>
+
+      <!-- PRESUPUESTO -->
+      <div class="act-section">
+        <div class="act-section-title"><span class="icon">💰</span>Presupuesto asignado</div>
+        <input type="number" class="presupuesto-input" placeholder="$ 0" value="${a.presupuesto}"
+          oninput="updateActividad('${pid}','${plan}',${idx},'presupuesto',this.value);updateStats('${pid}','${plan}')">
+      </div>
+
+      <!-- EQUIPO -->
+      <div class="act-section">
+        <div class="act-section-title">
+          <span class="icon">👥</span>Equipo asignado (${a.equipo.length})
+          <button class="btn btn-ghost" style="margin-left:auto;height:30px;font-size:11px" 
+            onclick="openTeamModal('${pid}','${plan}',${idx})">+ Agregar miembro</button>
+        </div>
+        ${a.equipo.length>0?`
+          <div class="team-list">
+            ${a.equipo.map((m,mi)=>`
+              <div class="team-member">
+                <div class="team-avatar">${m.nombre.substring(0,2).toUpperCase()}</div>
+                <div class="team-info">
+                  <div class="team-name">${m.nombre}</div>
+                  <div class="team-role">${m.rol}</div>
+                  <div class="team-rating">${'★'.repeat(m.rating)}${'☆'.repeat(5-m.rating)}</div>
+                  ${m.comentario?`<div class="team-desc">"${m.comentario}"</div>`:''}
+                </div>
+                <button class="team-remove" onclick="removeTeamMember('${pid}','${plan}',${idx},${mi})">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        `:'<div style="text-align:center;padding:1rem;color:var(--gray-400);font-size:12px">No hay miembros asignados aún</div>'}
+      </div>
+
+      <!-- GESTIONES -->
+      <div class="act-section">
+        <div class="act-section-title"><span class="icon">📝</span>Gestiones realizadas</div>
+        <textarea placeholder="Documenta las gestiones y acciones realizadas para esta actividad..." 
+          style="width:100%;border:1px solid var(--gray-200);border-radius:8px;padding:10px;min-height:80px;font-family:var(--font-body);font-size:13px"
+          oninput="updateActividad('${pid}','${plan}',${idx},'gestiones',this.value)">${a.gestiones}</textarea>
+      </div>
+
+      <!-- NOTAS -->
+      <div class="act-section" style="background:var(--gray-50)">
+        <div class="notas-grid">
+          <div class="nota-box logistica">
+            <div class="nota-title">📋 Nota para logística</div>
+            <textarea placeholder="Transporte, equipos, refrigerios..." 
+              oninput="updateActividad('${pid}','${plan}',${idx},'notaLog',this.value)">${a.notaLog}</textarea>
+          </div>
+          <div class="nota-box comunicaciones">
+            <div class="nota-title">📢 Descripción para comunicaciones</div>
+            <textarea placeholder="Objetivos, público, mensaje clave..." 
+              oninput="updateActividad('${pid}','${plan}',${idx},'notaCom',this.value)">${a.notaCom}</textarea>
+          </div>
+        </div>
+      </div>
     </div>
+  `;
+}
+
+function savePlan(pid,plan){
+  GS[pid].saved=true;
+  const tag=document.getElementById('saved-tag');
+  tag.classList.add('show');
+  setTimeout(()=>tag.classList.remove('show'),3000);
+  updateStats(pid,plan);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUILD ADMIN
+   ═══════════════════════════════════════════════════════════════ */
+function buildAdmin(){
+  let totalActs=0,totalPresup=0;
+  PROGS.forEach(p=>{
+    totalActs+=GS[p.id].planAnual.actividades.length+GS[p.id].plan100.actividades.length;
+    GS[p.id].planAnual.actividades.forEach(a=>totalPresup+=parseFloat(a.presupuesto)||0);
+    GS[p.id].plan100.actividades.forEach(a=>totalPresup+=parseFloat(a.presupuesto)||0);
+  });
+  
+  document.getElementById('screen-admin').innerHTML=`
+    <div class="page-header">
+      <div class="page-breadcrumb">Dashboard / <span>Dirección de Planeación</span></div>
+      <div class="page-title">Panel Administrativo General</div>
+      <div class="page-sub">Visión consolidada de todos los programas · Dir: ${CU.display}</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Programas activos</div>
+        <div class="stat-val">9</div>
+        <div class="stat-desc">Líneas de acción 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Actividades totales</div>
+        <div class="stat-val red">${totalActs}</div>
+        <div class="stat-desc">Planes 100 días + Anual</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Presupuesto global</div>
+        <div class="stat-val amber">${formatCurrency(totalPresup)}</div>
+        <div class="stat-desc">Total asignado</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avance general</div>
+        <div class="stat-val green">En curso</div>
+        <div class="stat-desc">Abril - Diciembre 2026</div>
+      </div>
+    </div>
+
+    <div class="sec">📊 Programas</div>
     <div class="prog-grid">
       ${PROGS.map(p=>{
-        const gs=GS[p.id];
-        const ed=gs.kpis.filter(k=>k.n!==k.origN||k.v!==k.origV).length;
-        const zf=gs.zonas.filter(z=>z.barrio||z.fecha||z.direccion).length;
-        const hasLog=gs.zonas.some(z=>z.notaLog);
-        const hasCom=gs.zonas.some(z=>z.notaCom);
+        const acts100=GS[p.id].plan100.actividades.length;
+        const actsAnual=GS[p.id].planAnual.actividades.length;
         return `<div class="prog-mini">
           <div class="prog-mini-top">
-            <div class="status-dot" style="background:${gs.saved?'var(--green)':'var(--gray-200)'}"></div>
-            <div style="font-size:13px;font-weight:500;line-height:1.3">${p.name}</div>
+            <div class="status-dot" style="background:var(--green)"></div>
+            <div class="prog-mini-title">${p.name}</div>
           </div>
-          <div style="font-size:11px;color:var(--gray-400)">${p.resp}</div>
-          <div style="font-size:11px;color:var(--gray-400);margin-top:6px">${gs.saved?'<span style="color:var(--green);font-weight:500">Reportado</span>':'<span style="color:var(--amber)">Pendiente</span>'} · ${zf} zonas · ${ed} editados</div>
-          <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">
-            ${hasLog?`<span style="font-size:10px;background:var(--amber-light);color:var(--amber);padding:2px 7px;border-radius:20px">Nota logística</span>`:''}
-            ${hasCom?`<span style="font-size:10px;background:var(--blue-light);color:var(--blue);padding:2px 7px;border-radius:20px">Nota comunicaciones</span>`:''}
+          <div style="font-size:11px;color:var(--gray-400);margin-top:4px">${p.resp}</div>
+          <div style="font-size:12px;color:var(--gray-600);margin-top:8px">
+            Plan 100 días: ${acts100} actividades<br>
+            Plan Anual: ${actsAnual} actividades
           </div>
         </div>`;
       }).join('')}
     </div>
-    <div class="sec">Detalle completo</div>
-    ${PROGS.map(p=>`
-    <div class="card">
-      <div class="card-hdr" onclick="tg('adm-${p.id}')">
-        <div class="card-dot"></div>
-        <div class="card-name">${p.name}</div>
-        <div class="card-meta">${p.resp} · ${GS[p.id].saved?'<span style="color:var(--green);font-weight:500">Reportado</span>':'<span style="color:var(--amber)">Pendiente</span>'}</div>
-        <div class="card-chev" id="chev-adm-${p.id}">▼</div>
-      </div>
-      <div class="card-body" id="body-adm-${p.id}">
-        <div class="sec">Indicadores y hitos</div>
-        <div class="kpi-grid" style="margin-bottom:14px">
-          ${GS[p.id].kpis.map(k=>`<div class="kpi">
-            <div class="kpi-top"><span class="kpi-lbl">${k.n}${k.n!==k.origN||k.v!==k.origV?'<span class="kpi-dot"></span>':''}</span></div>
-            <div class="kpi-val">${k.v}</div>
-            ${k.n!==k.origN||k.v!==k.origV?`<div class="kpi-orig">Original: ${k.origN} / ${k.origV}</div>`:''}
-          </div>`).join('')}
-        </div>
-        <div class="sec">Zonas de intervención</div>
-        ${GS[p.id].zonas.map((z,i)=>`
-        <div style="background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;margin-bottom:8px;overflow:hidden">
-          <div style="padding:10px 14px;border-bottom:1px solid var(--gray-100)">
-            <div style="font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Zona ${i+1}</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:10px;font-size:12px">
-              <div><span style="color:var(--gray-400);font-size:11px;display:block;margin-bottom:2px">Comuna</span>${CS[z.com]||z.com} <span class="${tc(z.com)}">${tl(z.com)}</span></div>
-              <div><span style="color:var(--gray-400);font-size:11px;display:block;margin-bottom:2px">Barrio</span>${z.barrio||'—'}</div>
-              <div><span style="color:var(--gray-400);font-size:11px;display:block;margin-bottom:2px">Dirección</span>${z.direccion||'—'}</div>
-              <div><span style="color:var(--gray-400);font-size:11px;display:block;margin-bottom:2px">Fecha</span>${ff(z.fecha)}</div>
-              <div><span style="color:var(--gray-400);font-size:11px;display:block;margin-bottom:2px">Horario</span>${fh(z.hi)} – ${fh(z.hf)} <span style="color:var(--gray-400)">${dr(z.hi,z.hf)}</span></div>
-            </div>
-          </div>
-          ${z.notaLog||z.notaCom?`<div class="notas-panel" style="padding:10px 14px;background:var(--white)">
-            ${z.notaLog?`<div class="nota-block log-bg"><div class="nota-block-title">Nota logística</div><p>${z.notaLog}</p></div>`:'<div></div>'}
-            ${z.notaCom?`<div class="nota-block com-bg"><div class="nota-block-title">Nota comunicaciones</div><p>${z.notaCom}</p></div>`:'<div></div>'}
-          </div>`:''}
-        </div>`).join('')}
-      </div>
-    </div>`).join('')}`;
+
+    <div class="empty-state">
+      <div style="font-size:48px;margin-bottom:12px">📊</div>
+      <strong>Dashboard en construcción</strong><br>
+      Próximamente: vistas detalladas, gráficos de avance y reportes consolidados
+    </div>
+  `;
 }
 
-// BUILD LOGÍSTICA
+/* ═══════════════════════════════════════════════════════════════
+   BUILD LOGÍSTICA
+   ═══════════════════════════════════════════════════════════════ */
 function buildLogistica(){
-  const rows=getRows();
+  // Recolectar todas las notas de logística
+  const notas=[];
+  PROGS.forEach(p=>{
+    ['plan100','planAnual'].forEach(planKey=>{
+      GS[p.id][planKey].actividades.forEach((a,i)=>{
+        if(a.notaLog){
+          notas.push({
+            prog:p.name,
+            resp:p.resp,
+            plan:planKey==='plan100'?'100 Días':'Anual',
+            actNum:i+1,
+            fecha:a.fecha,
+            hi:a.hi,
+            hf:a.hf,
+            barrio:a.barrio,
+            nota:a.notaLog
+          });
+        }
+      });
+    });
+  });
+  
   document.getElementById('screen-logistica').innerHTML=`
-    <div class="page-title">Panel de logística</div>
-    <div class="page-sub">Jornadas, fechas, direcciones y necesidades de todos los programas</div>
-    ${statsHTML(rows)}
-    <div class="export-bar"><button class="btn btn-ghost" onclick="exportCSV('log')">Exportar CSV</button></div>
-    ${rows.length===0?`<div class="empty-log">Ningún líder ha guardado su reporte aún.</div>`:`
-    <div class="tbl-wrap"><table class="log-table">
-      <thead><tr>
-        <th>Programa</th><th>Líder</th><th>Zona</th><th>Comuna</th><th>Barrio</th><th>Dirección</th>
-        <th>Fecha</th><th>Inicio</th><th>Fin</th><th>Duración</th><th>Prioridad</th>
-        <th>KPI 1</th><th>Meta</th><th>KPI 2</th><th>Meta</th>
-        <th>Hito 1</th><th>Meta</th><th>Hito 2</th><th>Meta</th>
-        <th>Nota logística</th>
-      </tr></thead>
-      <tbody>${rows.map((r,idx)=>`<tr>
-        <td>${r.prog}</td><td>${r.resp}</td><td style="font-size:11px;color:var(--gray-400)">Zona ${r.zIdx+1}</td>
-        <td>${CS[r.com]||r.com}</td><td>${r.barrio||'—'}</td>
-        <td class="dir-txt">${r.direccion||'—'}</td>
-        <td>${ff(r.fecha)}</td><td>${fh(r.hi)}</td><td>${fh(r.hf)}</td>
-        <td>${dr(r.hi,r.hf)}</td>
-        <td><span class="${tc(r.com)}">${tl(r.com)}</span></td>
-        ${r.kpis.map(k=>`<td style="font-size:11px;color:var(--gray-400)">${k.n}</td><td><strong>${k.v}</strong></td>`).join('')}
-        <td>${r.notaLog?`<span class="nota-pill-log" title="${r.notaLog}">${r.notaLog}</span>`:'—'}</td>
-      </tr>`).join('')}</tbody>
-    </table></div>`}
-    ${notasPorProg('log')}`;
-}
+    <div class="page-header">
+      <div class="page-breadcrumb">Coordinación / <span>Logística</span></div>
+      <div class="page-title">Panel de Logística</div>
+      <div class="page-sub">Gestión de necesidades, inventario y recursos · Coord: ${CU.display}</div>
+    </div>
 
-// BUILD COMUNICACIONES
-function buildComunicaciones(){
-  const rows=getRows();
-  document.getElementById('screen-comunicaciones').innerHTML=`
-    <div class="page-title">Panel de comunicaciones</div>
-    <div class="page-sub">Cobertura, material gráfico y necesidades de comunicación por programa</div>
-    ${statsHTML(rows)}
-    <div class="export-bar"><button class="btn btn-ghost" onclick="exportCSV('com')">Exportar CSV</button></div>
-    ${rows.length===0?`<div class="empty-log">Ningún líder ha guardado su reporte aún.</div>`:`
-    <div class="tbl-wrap"><table class="log-table">
-      <thead><tr>
-        <th>Programa</th><th>Líder</th><th>Zona</th><th>Comuna</th><th>Barrio</th><th>Dirección</th>
-        <th>Fecha</th><th>Inicio</th><th>Fin</th><th>Duración</th><th>Prioridad</th>
-        <th>KPI 1</th><th>Meta</th><th>KPI 2</th><th>Meta</th>
-        <th>Hito 3</th><th>Meta</th><th>Hito 4</th><th>Meta</th>
-        <th>Nota comunicaciones</th>
-      </tr></thead>
-      <tbody>${rows.map(r=>`<tr>
-        <td>${r.prog}</td><td>${r.resp}</td><td style="font-size:11px;color:var(--gray-400)">Zona ${r.zIdx+1}</td>
-        <td>${CS[r.com]||r.com}</td><td>${r.barrio||'—'}</td>
-        <td class="dir-txt">${r.direccion||'—'}</td>
-        <td>${ff(r.fecha)}</td><td>${fh(r.hi)}</td><td>${fh(r.hf)}</td>
-        <td>${dr(r.hi,r.hf)}</td>
-        <td><span class="${tc(r.com)}">${tl(r.com)}</span></td>
-        ${r.kpis.map(k=>`<td style="font-size:11px;color:var(--gray-400)">${k.n}</td><td><strong>${k.v}</strong></td>`).join('')}
-        <td>${r.notaCom?`<span class="nota-pill-com" title="${r.notaCom}">${r.notaCom}</span>`:'—'}</td>
-      </tr>`).join('')}</tbody>
-    </table></div>`}
-    ${notasPorProg('com')}`;
-}
-
-function getRows(){
-  const rows=[];
-  PROGS.forEach(p=>{
-    if(!GS[p.id].saved)return;
-    GS[p.id].zonas.forEach((z,zIdx)=>{
-      rows.push({prog:p.name,resp:p.resp,kpis:GS[p.id].kpis,zIdx,...z});
-    });
-  });
-  return rows.sort((a,b)=>{if(a.fecha&&b.fecha)return a.fecha.localeCompare(b.fecha);if(a.fecha)return -1;if(b.fecha)return 1;return 0;});
-}
-
-function statsHTML(rows){
-  return `<div class="stats-grid">
-    <div class="stat-card"><div class="stat-label">Jornadas reportadas</div><div class="stat-val red">${rows.length}</div></div>
-    <div class="stat-card"><div class="stat-label">Programas guardados</div><div class="stat-val">${PROGS.filter(p=>GS[p.id].saved).length}</div></div>
-    <div class="stat-card"><div class="stat-label">Con nota</div><div class="stat-val">${rows.filter(r=>r.notaLog||r.notaCom).length}</div></div>
-    <div class="stat-card"><div class="stat-label">Período</div><div class="stat-val" style="font-size:14px">Abr–Dic 2026</div></div>
-  </div>`;
-}
-
-function notasPorProg(tipo){
-  const key=tipo==='log'?'notaLog':'notaCom';
-  const cls=tipo==='log'?'log-bg nota-block':'com-bg nota-block';
-  const ttl=tipo==='log'?'Nota de logística':'Nota de comunicaciones';
-  const hayNotas=PROGS.some(p=>GS[p.id].zonas.some(z=>z[key]));
-  if(!hayNotas) return `<div class="sec">Notas por programa</div><div class="empty-log">No hay notas registradas aún.</div>`;
-  let html=`<div class="sec">Notas por programa</div>`;
-  PROGS.forEach(p=>{
-    const zonas=GS[p.id].zonas.filter(z=>z[key]);
-    if(!zonas.length)return;
-    html+=`<div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px;margin-bottom:8px">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div class="resp-av" style="width:28px;height:28px;font-size:10px">${ini(p.resp)}</div>
-        <div><div style="font-size:13px;font-weight:500">${p.name}</div>
-        <div style="font-size:11px;color:var(--gray-400)">${p.resp}</div></div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Solicitudes activas</div>
+        <div class="stat-val red">${notas.length}</div>
+        <div class="stat-desc">Necesidades reportadas</div>
       </div>
-      ${zonas.map((z,i)=>`<div class="${cls}" style="margin-bottom:6px">
-        <div class="nota-block-title">${ttl} — Zona ${GS[p.id].zonas.indexOf(z)+1}${z.fecha?` · ${ff(z.fecha)}`:''}</div>
-        <p>${z[key]}</p>
-      </div>`).join('')}
-    </div>`;
-  });
-  return html;
+      <div class="stat-card">
+        <div class="stat-label">Inventario</div>
+        <div class="stat-val">—</div>
+        <div class="stat-desc">Gestión de stock</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Comprometido</div>
+        <div class="stat-val amber">—</div>
+        <div class="stat-desc">En actividades</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Disponible</div>
+        <div class="stat-val green">—</div>
+        <div class="stat-desc">Stock libre</div>
+      </div>
+    </div>
+
+    <div class="sec">📦 Inventario y Stock</div>
+    <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:18px;margin-bottom:2rem">
+      <div style="text-align:center;padding:2rem;color:var(--gray-400)">
+        <div style="font-size:48px;margin-bottom:12px">📦</div>
+        <strong>Módulo de Inventario</strong><br>
+        <span style="font-size:13px">Próximamente: gestión completa de inventario, stock y asignaciones</span>
+      </div>
+    </div>
+
+    <div class="sec">📋 Necesidades de Logística por Programa</div>
+    ${notas.length===0?`<div class="empty-state">
+      <div style="font-size:48px;margin-bottom:12px">📋</div>
+      No hay solicitudes logísticas aún
+    </div>`:`
+    <div class="tbl-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th>Programa</th>
+          <th>Plan</th>
+          <th>Actividad</th>
+          <th>Fecha</th>
+          <th>Horario</th>
+          <th>Barrio</th>
+          <th>Necesidades</th>
+        </tr></thead>
+        <tbody>
+          ${notas.map(n=>`<tr>
+            <td style="font-weight:600">${n.prog}</td>
+            <td><span style="font-size:10px;padding:2px 6px;border-radius:20px;background:var(--${n.plan==='100 Días'?'amber':'blue'}-light);color:var(--${n.plan==='100 Días'?'amber':'blue'})">${n.plan}</span></td>
+            <td>Act. ${n.actNum}</td>
+            <td>${ff(n.fecha)}</td>
+            <td>${fh(n.hi)} - ${fh(n.hf)}</td>
+            <td>${n.barrio||'—'}</td>
+            <td style="max-width:300px;font-size:11px">${n.nota}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`}
+  `;
 }
 
-function exportCSV(tipo){
-  const key=tipo==='log'?'notaLog':'notaCom';
-  const rows=[['Programa','Líder','Zona','Comuna','Barrio','Dirección','Fecha','Inicio','Fin','Duración','Prioridad',
-    'KPI 1','Meta 1','KPI 2','Meta 2','Hito 3','Meta 3','Hito 4','Meta 4',tipo==='log'?'Nota logística':'Nota comunicaciones']];
+/* ═══════════════════════════════════════════════════════════════
+   BUILD COMUNICACIONES
+   ═══════════════════════════════════════════════════════════════ */
+function buildComunicaciones(){
+  const notas=[];
   PROGS.forEach(p=>{
-    if(!GS[p.id].saved)return;
-    const kpis=GS[p.id].kpis;
-    GS[p.id].zonas.forEach((z,zIdx)=>{
-      const f=FZ[z.com]||'media';
-      rows.push([p.name,p.resp,`Zona ${zIdx+1}`,CS[z.com]||z.com,z.barrio||'',z.direccion||'',
-        ff(z.fecha),fh(z.hi),fh(z.hf),dr(z.hi,z.hf),
-        f==='debil'?'Alta':f==='media'?'Media':'Normal',
-        kpis[0]?.n||'',kpis[0]?.v||'',kpis[1]?.n||'',kpis[1]?.v||'',
-        kpis[2]?.n||'',kpis[2]?.v||'',kpis[3]?.n||'',kpis[3]?.v||'',
-        z[key]||''
-      ]);
+    ['plan100','planAnual'].forEach(planKey=>{
+      GS[p.id][planKey].actividades.forEach((a,i)=>{
+        if(a.notaCom){
+          notas.push({
+            prog:p.name,
+            resp:p.resp,
+            plan:planKey==='plan100'?'100 Días':'Anual',
+            actNum:i+1,
+            fecha:a.fecha,
+            hi:a.hi,
+            hf:a.hf,
+            barrio:a.barrio,
+            nota:a.notaCom
+          });
+        }
+      });
     });
   });
-  if(rows.length<=1){alert('No hay datos guardados para exportar.');return;}
-  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=`fundamas_2026_${tipo}.csv`;a.click();
-  URL.revokeObjectURL(url);
+  
+  document.getElementById('screen-comunicaciones').innerHTML=`
+    <div class="page-header">
+      <div class="page-breadcrumb">Coordinación / <span>Comunicaciones</span></div>
+      <div class="page-title">Panel de Comunicaciones</div>
+      <div class="page-sub">Estrategia comunicacional y cobertura · Dir: ${CU.display}</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Actividades a comunicar</div>
+        <div class="stat-val red">${notas.length}</div>
+        <div class="stat-desc">Descripciones recibidas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Material pendiente</div>
+        <div class="stat-val amber">—</div>
+        <div class="stat-desc">Por producir</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Publicaciones</div>
+        <div class="stat-val">—</div>
+        <div class="stat-desc">Programadas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cobertura</div>
+        <div class="stat-val green">—</div>
+        <div class="stat-desc">% completado</div>
+      </div>
+    </div>
+
+    <div class="sec">📢 Actividades por Comunicar</div>
+    ${notas.length===0?`<div class="empty-state">
+      <div style="font-size:48px;margin-bottom:12px">📢</div>
+      No hay actividades con descripción aún
+    </div>`:`
+    <div class="tbl-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th>Programa</th>
+          <th>Plan</th>
+          <th>Actividad</th>
+          <th>Fecha</th>
+          <th>Horario</th>
+          <th>Barrio</th>
+          <th>Descripción</th>
+        </tr></thead>
+        <tbody>
+          ${notas.map(n=>`<tr>
+            <td style="font-weight:600">${n.prog}</td>
+            <td><span style="font-size:10px;padding:2px 6px;border-radius:20px;background:var(--${n.plan==='100 Días'?'amber':'blue'}-light);color:var(--${n.plan==='100 Días'?'amber':'blue'})">${n.plan}</span></td>
+            <td>Act. ${n.actNum}</td>
+            <td>${ff(n.fecha)}</td>
+            <td>${fh(n.hi)} - ${fh(n.hf)}</td>
+            <td>${n.barrio||'—'}</td>
+            <td style="max-width:300px;font-size:11px">${n.nota}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`}
+  `;
 }
+
 </script>
 </body>
 </html>
